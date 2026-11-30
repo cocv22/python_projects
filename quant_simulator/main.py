@@ -1,22 +1,36 @@
 import numpy as np
-from states import check_normalization, check_states
+from states import *
 from gates import apply_gate, check_unitary, H, X
+from measurements import measure
 
-alpha = 1
-beta = 0
+if __name__ == '__main__':
+    first_outcome, collapsed_state = measure(unequal_state, collapse=True)
+    expected_state = zero_state if first_outcome == 0 else one_state
+    
+    try:
+        measure(invalid_state)
+    except ValueError:
+        print("Invalid qubit state.")
+    else:
+        raise AssertionError("Invalid input has been accepted.")
 
-state_zero = np.array([alpha, beta], dtype=complex)
-
-M = (1/np.sqrt(2))*np.array([[1, 1], [1, 1]], dtype=complex) #False nonunitary gate for testing
-invalid_state = np.array([.3, .4], dtype=complex) #Invalid state for testing
-A = np.array([[1, 0], [1, 1], [0, 0]], dtype=complex)
-#print(check_unitary())
-
-h_state_zero = apply_gate(state_zero, H)
-h_twice_state = apply_gate(h_state_zero, H)
-
-h_twice_prob = np.abs(h_twice_state)**2
-h_state_zero_prob = np.abs(h_state_zero)**2
-
-print("Normalization:", check_normalization(state_zero))
-print("State comparison:", check_states(state_zero, h_twice_state))
+    try:
+        measure(invalid_array_state)
+    except TypeError:
+        print("Invalid array type for computations.")
+    else:
+        raise AssertionError("Invalid input has been accepted.")
+    
+    assert np.allclose(expected_state, collapsed_state)
+    print(first_outcome)
+    
+    second_outcome = measure(collapsed_state)
+    assert first_outcome == second_outcome
+    print(second_outcome)
+    
+    print("Unequal state test passed(successful collapse)")
+    
+    outcome, c_state = measure(one_state, collapse=True)
+    assert outcome == 1 and np.allclose(c_state, one_state)
+    
+    print("Basis state test passed(correctly measured the expected outcome)")
