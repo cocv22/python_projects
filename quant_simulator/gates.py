@@ -18,5 +18,3 @@ def apply_gate(state, gate):
         raise ValueError("Please enter a normalized state and an unitary gate for further computation.")
     
     return gate @ state
-
-print(check_unitary(X))

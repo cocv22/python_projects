@@ -4,6 +4,7 @@ from states import check_normalization
 def measure(state, collapse=False):
     if not isinstance(state, np.ndarray):
         raise TypeError("Invalid array format for the qubit state.")
+    
     if state.shape != (2,):
         raise ValueError("Enter a valid (2,) shape qubit.")
     

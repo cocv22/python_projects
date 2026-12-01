@@ -21,6 +21,13 @@ if __name__ == '__main__':
     else:
         raise AssertionError("Invalid input has been accepted.")
     
+    try:
+        measure(un_normalized_state)
+    except ValueError:
+        print("The quant state isn't normalized.")
+    else:
+        raise AssertionError("Invalid input has been accepted.")
+    
     assert np.allclose(expected_state, collapsed_state)
     print(first_outcome)
     
