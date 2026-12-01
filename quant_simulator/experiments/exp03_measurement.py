@@ -6,21 +6,33 @@ plus_state = (1/np.sqrt(2))*np.array([1, 1], dtype=complex)
 results = []
 theoretical_probability = np.abs(plus_state[0])**2
 
-shots = int(input("Give a sample size(Greater than 0): "))
-if shots <= 0:
-    raise ValueError("Invalid sample size")
-
-for _ in range(shots):
-    results.append(measure(plus_state))
+def get_samples(num_samples):
+    sample_amount = []
+    frequency = []
     
-one_count = results.count(1)
-zero_count = results.count(0)
+    for _ in range(num_samples):
+        shots = int(input("Give a sample size(Greater than 0): "))
+        if shots <= 0:
+            raise ValueError("Invalid sample size")
 
-one_frequency = one_count/len(results)
-zero_frequency = zero_count/len(results)
+        for _ in range(shots):
+            results.append(measure(plus_state))
+        
+        sample_amount.append(shots)
+    
+        zero_count = results.count(0)
+        zero_frequency = zero_count/len(results)
+        
+        frequency.append(zero_frequency)
+        results.clear()
+    
+    sample_amount.sort()
+    
+    return sample_amount, frequency
 
-sample_sizes = [10, 100, 1000]
-observed_results = [0.7, 0.52, 0.505]
+sample_sizes, observed_results = get_samples(3)
+
+print(observed_results)
 
 plt.plot(sample_sizes, observed_results, marker="o", label="Frequency Of Outcome 0")
 plt.title("Observed Measured Frequency vs. Sample Size")
