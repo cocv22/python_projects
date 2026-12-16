@@ -42,19 +42,3 @@ plt.xlabel("Sample Sizes")
 plt.ylabel("Observed Frequency of Outcome 0")
 plt.legend()
 plt.show()
-
-# Hypothesis:
-# As the sample size increases, the observed measurement
-# frequencies should generally approach the theoretical probability.
-
-# Results:
-# The results supported my hypothesis.
-# From 10 to 1000 shots, the absolute deviation decreased
-# from 20 percentage points to 0.5 percentage points.
-
-# Conclusion:
-# The simulator produced results consistent with the
-# Law of Large Numbers for measurements of the plus state.
-# Although larger samples generally provide more reliable
-# estimates, they do not guarantee smaller deviations
-# in every individual experiment.
