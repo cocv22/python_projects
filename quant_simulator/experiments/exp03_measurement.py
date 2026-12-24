@@ -26,9 +26,11 @@ def get_samples(num_samples):
         frequency.append(zero_frequency)
         results.clear()
     
-    sample_amount.sort()
+    pairs = zip(sample_amount, frequency)
+    pairs = sorted(pairs, key=lambda x: x[0])
+    sample_amount, frequency = zip(*pairs)
     
-    return sample_amount, frequency
+    return list(sample_amount), list(frequency)
 
 sample_sizes, observed_results = get_samples(3)
 

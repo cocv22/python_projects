@@ -23,3 +23,21 @@ The simulator applies the Pauli-X and Hadamard gates as matrix operations on a q
 ### Quantum Measurement and State Collapse
 
 Measurement samples either computational-basis outcome according to the squared magnitudes of the state's amplitudes. Collapse can be enabled to replace the original state with the basis state matching the measured result; measuring that collapsed state again returns the same outcome.
+
+## Experiments
+
+### Experiment 01-Superposition
+
+For the first experiment we tested out and simulated the superposition of a state, as well as what changes when applying a gate to said state. I worked on the zero state and applied an X and H gate. I initially predicted that applying an X gate would flip it into a one state, whilst applying the H gate would make it a plus state. In which case I was proven right once the results were displayed when using matplotlib.
+
+### Experiment 02-Interference
+
+In this experiment I seek to understand quantum interference. Both constructive and destructive interference. I started with initiating a plus and a minus state and then applied an H gate for both states. The plus state became a zero state and the minus state became a one state. Here I begin to better understand quantum interference. Since, the plus state had destructive interference onto the amplitude of one, and constructive interference on the amplitude of zero. When the minus state went through the same procedure, desctructive and constructive interference were seen on the minus state, simply in opposing order related to the plus state. The minus and plus state change into different states despite having an equal probability due to relative phase. It essentially directed what amplitudes to destruct and which to construct. As shown, it was different per state.
+
+In the experiment we record the changes in probability, as well as the amplitudes of the altered states. Although, it shows that applying gates can change probability. I was able to better learn of interference, and how it's core principles can be applied to vectors to alter the amplitudes of quantum states in hopes to enhancing the probability of a specific result. An example would be how applying the H gate to a state changed the state itself, which would include it's amplitudes.
+
+### Experiment 03-measurements
+
+In this experiment I tested how the relative frequency of a quantum state changed or was altered with the size of a sample. This was done to understand how the frequency of one or zero drifted away from it's theoretical probability according ot the Law of Large Numbers, or if it followed the Law of Large Numbers. The experiment was run on a plus state which has a probability of 50% for a one and a zero. We then measured sample sizes that are selected by a user, for three total sample sizes. For each sample, we call the plus state and measure it giving out either a one or zero. We then get the frequency of zero's to then display it in a matplotlib graph, comparing it to the theoretical probability. Following this, the frequency of a zero or a one should approach it's theoretical probability the larger the sample gets. However, this isn't guaranteed, as a small sample may turn out to be more accurate than a very large sample.
+
+Upon running the experiment, the graph shown through matplotlib showed an accurate description of the frequency of each state as the sample size increased. It was first ran a foxed amout of samples and frequencies. It was then changed to take in a certain number of samples, in this case three, then use that amount to ask the user for sizes to each sample to run the calculations and display them in a graph. The matplotlib graph showed the three distinct samples as well as the frequency of each, and how each differed from the theoretical probability as the sample sizes increased. I saw that although not always, the larger samples seem to approach the theoretical probability although it wasn't the case per every time the program ran.
