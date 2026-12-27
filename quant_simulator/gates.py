@@ -3,6 +3,7 @@ from states import check_normalization
 
 X = np.array([[0, 1], [1, 0]], dtype=complex)
 H = (1/np.sqrt(2))*np.array([[1, 1], [1, -1]], dtype=complex)
+I = np.eye(2, 2, dtype=complex)
 
 def check_unitary(gate):
     con_gate = gate.conj().T
