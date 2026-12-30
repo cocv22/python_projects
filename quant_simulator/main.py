@@ -1,6 +1,6 @@
 import numpy as np
 from states import *
-from gates import apply_gate, check_unitary, H, X
+from gates import apply_gate, check_unitary
 from measurements import measure
 
 if __name__ == '__main__':

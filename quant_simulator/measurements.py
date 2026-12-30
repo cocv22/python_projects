@@ -1,6 +1,5 @@
 import numpy as np
 from states import check_normalization
-from states import new_state
 
 def measure(state, collapse=False):
     if not isinstance(state, np.ndarray):
