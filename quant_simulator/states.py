@@ -1,11 +1,8 @@
 import numpy as np
-
-H = (1/np.sqrt(2))*np.array([[1, 1], [1, -1]], dtype=complex)
-I = np.eye(2, 2, dtype=complex)
+from global_vars import CNOT, operation_gate
 
 one_state = np.array([0, 1], dtype=complex)
 zero_state = np.array([1, 0], dtype=complex)
-operation_gate = np.kron(I, H)
 
 plus_state = (1/np.sqrt(2))*np.array([1, 1], dtype=complex)
 unequal_state = np.array([np.sqrt(3)/2, 1/2], dtype=complex)
@@ -14,6 +11,8 @@ un_normalized_state = np.array([.3, .4], dtype=complex)
 invalid_state = np.array([[1], [0]], dtype=complex)
 invalid_array_state = [0, 1]
 combined_state = np.array([1, 0, 0, 0], dtype=complex)
+new_state = operation_gate @ combined_state
+new_state = CNOT @ new_state
 
 def check_states(original_state, altered_state):
     return np.allclose(original_state, altered_state)
@@ -44,7 +43,3 @@ def check_separability(state):
     alpha, beta, gamma, delta = state
     
     return np.isclose(alpha*delta, beta*gamma)
-
-print(check_separability(combined_state))
-
-print(operation_gate @ combined_state)

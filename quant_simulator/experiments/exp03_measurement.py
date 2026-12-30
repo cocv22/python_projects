@@ -3,20 +3,20 @@ import matplotlib.pyplot as plt
 from measurements import measure
 
 plus_state = (1/np.sqrt(2))*np.array([1, 1], dtype=complex)
-results = []
 theoretical_probability = np.abs(plus_state[0])**2
 
-def get_samples(num_samples):
+def get_samples(num_samples, state):
     sample_amount = []
     frequency = []
     
     for _ in range(num_samples):
         shots = int(input("Give a sample size(Greater than 0): "))
+        results = []
         if shots <= 0:
             raise ValueError("Invalid sample size")
 
         for _ in range(shots):
-            results.append(measure(plus_state))
+            results.append(measure(state))
         
         sample_amount.append(shots)
     
@@ -24,7 +24,6 @@ def get_samples(num_samples):
         zero_frequency = zero_count/len(results)
         
         frequency.append(zero_frequency)
-        results.clear()
     
     pairs = zip(sample_amount, frequency)
     pairs = sorted(pairs, key=lambda x: x[0])
@@ -32,7 +31,7 @@ def get_samples(num_samples):
     
     return list(sample_amount), list(frequency)
 
-sample_sizes, observed_results = get_samples(3)
+sample_sizes, observed_results = get_samples(3, plus_state)
 
 print(observed_results)
 
