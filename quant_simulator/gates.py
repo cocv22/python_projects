@@ -12,6 +12,12 @@ def check_unitary(gate):
     return np.allclose(con_gate@gate, size_comparison)
 
 def apply_gate(state, gate):
+    ss = state.shape
+    gs = gate.shape
+        
+    if gs[-1] != ss[0]:
+        raise ValueError("Can't apply gate to state as their shapes are incompatible.")
+    
     if not check_normalization(state) or not check_unitary(gate):
         raise ValueError("Please enter a normalized state and a unitary gate for further computation.")
     

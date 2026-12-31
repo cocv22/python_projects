@@ -1,5 +1,3 @@
-import numpy as np
-import matplotlib.pyplot as plt
 from global_vars import CNOT, operation_gate
 from states import combined_state
 from measurements import measure
