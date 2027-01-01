@@ -1,7 +1,6 @@
-from circuits import apply_circuit, H, I, CNOT, operation_gate, combined_state
+from circuits import apply_circuit, H, CNOT, operation_gate, combined_state
 from measurements import measure
 from states import check_states, double_one_state
-from gates import apply_gate
 import numpy as np
 
 rng = np.random.default_rng()
