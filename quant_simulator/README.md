@@ -10,6 +10,52 @@ Currently, this simulator uses Python and NumPy to represent and manipulate sing
 
 I've also developed tests in main.py and experiments in the experiments/ directory to examine the simulator's behavior. These experiments explore superposition, quantum interference, and the relationship between theoretical measurement probabilities and observed outcomes.
 
+## Installation and Usage
+
+This quantum simulator was developed using Python, with NumPy being used for the mathematical calculations and Matplotlib for displaying experimental results. To run the simulator, Python must first be installed on your computer, alongside the required libraries.
+
+Installation
+
+To begin, clone the GitHub repository onto your computer using the following command:
+
+git clone [https://github.com/cocv22/python_projects.git]
+
+Once the repository has been cloned, navigate to the quantum simulator directory:
+
+cd python_projects/quant_simulator
+
+The required Python libraries are listed in requirements.txt. They can be installed using:
+
+python -m pip install -r requirements.txt
+
+Running the Simulator
+
+Once the required libraries have been installed, the simulator can be executed through main.py:
+
+python main.py
+
+This file contains tests that verify the simulator's measurement behavior, including state collapse, normalization validation, and handling invalid inputs.
+
+Additional automated tests can be executed using:
+
+python test_circuits.py
+
+These tests verify the creation of Bell states, the effect of gate order, and the handling of incompatible matrix dimensions.
+
+Running the Experiments
+
+The experiments/ directory contains five experiments developed throughout the project. Each experiment focuses on a different concept in quantum computing, including superposition, interference, measurement, entanglement, and quantum coherence.
+
+The experiments can be executed individually from the quant_simulator directory. For example, Experiment 5 can be run using:
+
+python -m experiments.exp05_coherence
+
+The same format can be used for the other experiments by replacing the file name with the corresponding experiment.
+
+Some experiments require the user to enter a sample size, while others display graphs through Matplotlib to compare theoretical probabilities against experimental results.
+
+Through these experiments, the user can observe how quantum states are represented, transformed, and measured, as well as how their mathematical properties influence the results.
+
 ## Features
 
 ### Quantum States
