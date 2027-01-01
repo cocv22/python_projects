@@ -1,7 +1,8 @@
 import numpy as np
 import matplotlib.pyplot as plt
-from gates import H, apply_gate
+from gates import apply_gate
 from states import check_normalization
+from global_vars import H
 
 plus_state = (1/np.sqrt(2))*np.array([1, 1], dtype=complex)
 minus_state = (1/np.sqrt(2))*np.array([1, -1], dtype=complex)
@@ -31,19 +32,3 @@ plt.xlabel("Initial state and measured outcome")
 plt.ylabel("Measurement Probability")
 plt.ylim(0, 1)
 plt.show()
-
-#Hypothesis:
-#If H was applied to the two states I had originally predicted a difference in state.
-#Despite having equal probability, their relative amplitudes were different.
-
-#Results:
-#The results supported my hypothesis.
-#Hadamard acts directly on complex probability amplitudes,
-#producing different interference patterns for the two states.
-#H|+> = |0>, resulting in probabilities [1, 0].
-#H|-> = |1>, resulting in probabilities [0, 1].
-#Despite identical initial measurement probabilities,
-#their different relative phases produced different outcomes.
-
-#Conclusion:
-#Relative phase dictates the way a gate may alter a state, despite having equal probability.

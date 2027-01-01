@@ -9,4 +9,11 @@ assert check_states(bell_state, final_state), "The two states aren't equal"
 reversed_state = apply_circuit(combined_state, [CNOT, operation_gate])
 assert check_separability(reversed_state) == True, "State is not separable"
 
-apply_gate = apply_circuit(combined_state, [H])
+try:
+    apply_gate = apply_circuit(combined_state, [H])
+
+except ValueError:
+    print("Can't apply gate to the combined state due to the shapes being incompatible.")
+
+else:
+    raise AssertionError("Incompatible state multiplication was accepted.")
